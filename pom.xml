@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.curso</groupId>
+    <artifactId>catalog-clase</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>catalog-clase</name>
+    <description>Plantilla para rellenar en vivo: JSON, ResponseEntity y capas</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <!-- Clase principal que arranca la app. NetBeans la usa al apretar "Run".
+             Sin esta linea, NetBeans falla con ClassNotFoundException: ${start-class}. -->
+        <start-class>com.curso.catalog.CatalogApplication</start-class>
+    </properties>
+
+    <dependencies>
+        <!-- Web: controladores REST + JSON automatico. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- DevTools: reinicia el servidor solo cuando guardas un cambio.
+             Asi no hay que parar y volver a correr a mano. <optional>true</optional>
+             hace que NO se incluya si algun dia empaquetamos la app para produccion. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

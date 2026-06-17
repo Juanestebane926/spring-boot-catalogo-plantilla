@@ -1,0 +1,41 @@
+### Catalogo - pruebas de endpoints (en vez de Postman)
+#
+# VS Code: instala la extension "REST Client" (humao.rest-client) y vas a ver
+# un boton "Send Request" sobre cada peticion. IntelliJ lo soporta nativo.
+# Vamos a ir probando cada endpoint a medida que lo completamos en clase.
+
+@host = http://localhost:8080
+
+### YA FUNCIONA desde el arranque (findAll esta resuelto): listar todos -> 200
+GET {{host}}/api/products
+
+### Despues del TODO 9: obtener uno que existe -> 200
+GET {{host}}/api/products/1
+
+### Despues del TODO 9: obtener uno que NO existe -> 404
+GET {{host}}/api/products/999
+
+### Despues del TODO 10: crear un producto -> 201
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Auriculares",
+  "description": "Bluetooth",
+  "price": 250000,
+  "stock": 12
+}
+
+### Despues del TODO 11: actualizar un producto -> 200
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Teclado mecanico RGB",
+  "description": "Switches rojos",
+  "price": 150000,
+  "stock": 20
+}
+
+### Despues del TODO 12: eliminar un producto -> 204
+DELETE {{host}}/api/products/2
