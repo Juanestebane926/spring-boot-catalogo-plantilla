@@ -1,41 +1,35 @@
-### Catalogo - pruebas de endpoints (en vez de Postman)
-#
-# VS Code: instala la extension "REST Client" (humao.rest-client) y vas a ver
-# un boton "Send Request" sobre cada peticion. IntelliJ lo soporta nativo.
-# Vamos a ir probando cada endpoint a medida que lo completamos en clase.
+### Clase 3 - peticiones de trabajo
+### Ejecuta cada bloque solo cuando la guía lo indique.
 
 @host = http://localhost:8080
 
-### YA FUNCIONA desde el arranque (findAll esta resuelto): listar todos -> 200
-GET {{host}}/api/products
+### PARTE 1 - funciona al inicio, pero todavía ignora nombre
+GET {{host}}/api/saludo?nombre=Ana
 
-### Despues del TODO 9: obtener uno que existe -> 200
-GET {{host}}/api/products/1
+### PARTE 1 - prueba sin nombre
+GET {{host}}/api/saludo
 
-### Despues del TODO 9: obtener uno que NO existe -> 404
-GET {{host}}/api/products/999
+### PARTE 3 - debe dar 404 antes de completar TODO 2
+GET {{host}}/api/categorias/7
 
-### Despues del TODO 10: crear un producto -> 201
-POST {{host}}/api/products
+### PARTE 3 - segundo id para comparar
+GET {{host}}/api/categorias/99
+
+### PARTE 3 - debe dar 404 antes de completar TODO 3
+POST {{host}}/api/categorias
 Content-Type: application/json
 
 {
-  "name": "Auriculares",
-  "description": "Bluetooth",
-  "price": 250000,
-  "stock": 12
+  "nombre": "Tecnología"
 }
 
-### Despues del TODO 11: actualizar un producto -> 200
-PUT {{host}}/api/products/1
+### PARTE 4 - comprueba la normalización en el service
+POST {{host}}/api/categorias
 Content-Type: application/json
 
 {
-  "name": "Teclado mecanico RGB",
-  "description": "Switches rojos",
-  "price": 150000,
-  "stock": 20
+  "nombre": "  TECNOLOGÍA  "
 }
 
-### Despues del TODO 12: eliminar un producto -> 204
-DELETE {{host}}/api/products/2
+### TRABAJO INDEPENDIENTE - todavía no existe en la plantilla
+GET {{host}}/api/categorias?nombre=tec
