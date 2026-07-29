@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "3d11618f-c704-4bca-93ae-6af6ae0d1a44",
+    "name": "Vacantes - Clase 4",
+    "description": "Línea base y pruebas para HTTP, DTO, validación y errores.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Listar vacantes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes"
+      }
+    },
+    {
+      "name": "02 - Buscar vacante existente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes/1"
+      }
+    },
+    {
+      "name": "03 - Buscar vacante inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes/999"
+      }
+    },
+    {
+      "name": "04 - Crear vacante válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Desarrollador Backend Junior\",\n  \"empresa\": \"Código Escolar\",\n  \"descripcion\": \"Construir y probar endpoints REST\"\n}"
+        },
+        "url": "{{baseUrl}}/api/vacantes"
+      }
+    },
+    {
+      "name": "05 - Crear vacante inválida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"\",\n  \"empresa\": \"   \",\n  \"descripcion\": \"x\"\n}"
+        },
+        "url": "{{baseUrl}}/api/vacantes"
+      }
+    },
+    {
+      "name": "06 - Actualizar vacante",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Desarrollador Java\",\n  \"empresa\": \"Tech Colombia\",\n  \"descripcion\": \"Construir APIs y documentar sus pruebas\"\n}"
+        },
+        "url": "{{baseUrl}}/api/vacantes/1"
+      }
+    },
+    {
+      "name": "07 - Eliminar vacante",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes/2"
+      }
+    }
+  ]
+}

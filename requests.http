@@ -1,35 +1,44 @@
-### Clase 3 - peticiones de trabajo
-### Ejecuta cada bloque solo cuando la guía lo indique.
-
+### Clase 4 - API de vacantes
 @host = http://localhost:8080
 
-### PARTE 1 - funciona al inicio, pero todavía ignora nombre
-GET {{host}}/api/saludo?nombre=Ana
+### 1. Listar: 200
+GET {{host}}/api/vacantes
 
-### PARTE 1 - prueba sin nombre
-GET {{host}}/api/saludo
+### 2. Buscar una existente: 200
+GET {{host}}/api/vacantes/1
 
-### PARTE 3 - debe dar 404 antes de completar TODO 2
-GET {{host}}/api/categorias/7
+### 3. Buscar una inexistente: al inicio 500; al final 404
+GET {{host}}/api/vacantes/999
 
-### PARTE 3 - segundo id para comparar
-GET {{host}}/api/categorias/99
-
-### PARTE 3 - debe dar 404 antes de completar TODO 3
-POST {{host}}/api/categorias
+### 4. Crear válida: al inicio 200; al final 201
+POST {{host}}/api/vacantes
 Content-Type: application/json
 
 {
-  "nombre": "Tecnología"
+  "titulo": "Desarrollador Backend Junior",
+  "empresa": "Código Escolar",
+  "descripcion": "Construir y probar endpoints REST"
 }
 
-### PARTE 4 - comprueba la normalización en el service
-POST {{host}}/api/categorias
+### 5. Crear inválida: al inicio se acepta; al final 400
+POST {{host}}/api/vacantes
 Content-Type: application/json
 
 {
-  "nombre": "  TECNOLOGÍA  "
+  "titulo": "",
+  "empresa": "   ",
+  "descripcion": "x"
 }
 
-### TRABAJO INDEPENDIENTE - todavía no existe en la plantilla
-GET {{host}}/api/categorias?nombre=tec
+### 6. Actualizar: 200
+PUT {{host}}/api/vacantes/1
+Content-Type: application/json
+
+{
+  "titulo": "Desarrollador Java",
+  "empresa": "Tech Colombia",
+  "descripcion": "Construir APIs y documentar sus pruebas"
+}
+
+### 7. Eliminar: al inicio 200; al final 204
+DELETE {{host}}/api/vacantes/2
