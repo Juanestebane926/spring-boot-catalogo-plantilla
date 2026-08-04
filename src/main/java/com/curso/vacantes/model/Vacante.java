@@ -1,23 +1,34 @@
 package com.curso.vacantes.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 /**
- * Modelo de dominio de una vacante.
+ * Entidad que JPA guarda en la tabla VACANTES.
  *
- * En el punto de partida se usa directamente en la API. Durante la clase se
- * crearán DTO de entrada y salida para evitar acoplar el contrato HTTP al modelo.
+ * Esta clase representa el dominio y la persistencia. No es el contrato HTTP:
+ * para eso usamos VacanteRequest y VacanteResponse.
  */
+@Entity
+@Table(name = "vacantes")
 public class Vacante {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String titulo;
     private String empresa;
     private String descripcion;
 
-    public Vacante() {
+    protected Vacante() {
+        // JPA necesita un constructor sin argumentos.
     }
 
-    public Vacante(Long id, String titulo, String empresa, String descripcion) {
-        this.id = id;
+    public Vacante(String titulo, String empresa, String descripcion) {
         this.titulo = titulo;
         this.empresa = empresa;
         this.descripcion = descripcion;
@@ -25,10 +36,6 @@ public class Vacante {
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getTitulo() {

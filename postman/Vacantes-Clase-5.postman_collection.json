@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Vacantes - Clase 5",
+    "description": "Persistencia con JPA, validación y manejo global de errores.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "vacanteId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "01 - Listar filas semilla",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes"
+      }
+    },
+    {
+      "name": "02 - Buscar id existente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes/{{vacanteId}}"
+      }
+    },
+    {
+      "name": "03 - Crear y comprobar persistencia",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('vacanteCreadaId', json.id);",
+              "pm.test('responde 201', () => pm.response.to.have.status(201));",
+              "pm.test('incluye Location', () => pm.response.headers.has('Location'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Backend Junior\",\n  \"empresa\": \"Colegio\",\n  \"descripcion\": \"Construir APIs REST y probarlas\"\n}"
+        },
+        "url": "{{baseUrl}}/api/vacantes"
+      }
+    },
+    {
+      "name": "04 - Leer la vacante creada",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes/{{vacanteCreadaId}}"
+      }
+    },
+    {
+      "name": "05 - Validación: título vacío",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"\",\n  \"empresa\": \"Colegio\",\n  \"descripcion\": \"Construir APIs REST y probarlas\"\n}"
+        },
+        "url": "{{baseUrl}}/api/vacantes"
+      }
+    },
+    {
+      "name": "06 - Error global 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes/999"
+      }
+    },
+    {
+      "name": "07 - Actualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Java actualizado\",\n  \"empresa\": \"Tech Colombia\",\n  \"descripcion\": \"Persistir cambios con JPA\"\n}"
+        },
+        "url": "{{baseUrl}}/api/vacantes/{{vacanteId}}"
+      }
+    },
+    {
+      "name": "08 - Eliminar",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes/{{vacanteId}}"
+      }
+    },
+    {
+      "name": "09 - Confirmar 404 después de eliminar",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/vacantes/{{vacanteId}}"
+      }
+    }
+  ]
+}

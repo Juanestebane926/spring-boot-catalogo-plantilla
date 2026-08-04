@@ -1,44 +1,52 @@
-### Clase 4 - API de vacantes
+### Clase 5 - persistencia, validación y errores
 @host = http://localhost:8080
 
-### 1. Listar: 200
+### 1. Filas semilla: 200 y dos elementos
 GET {{host}}/api/vacantes
 
-### 2. Buscar una existente: 200
+### 2. Buscar existente: 200
 GET {{host}}/api/vacantes/1
 
-### 3. Buscar una inexistente: al inicio 500; al final 404
-GET {{host}}/api/vacantes/999
-
-### 4. Crear válida: al inicio 200; al final 201
+### 3. Crear: 201 y header Location
 POST {{host}}/api/vacantes
 Content-Type: application/json
 
 {
-  "titulo": "Desarrollador Backend Junior",
-  "empresa": "Código Escolar",
-  "descripcion": "Construir y probar endpoints REST"
+  "titulo": "Backend Junior",
+  "empresa": "Colegio",
+  "descripcion": "Construir APIs REST y probarlas"
 }
 
-### 5. Crear inválida: al inicio se acepta; al final 400
+### 4. Validación: 400 y fields.titulo
 POST {{host}}/api/vacantes
 Content-Type: application/json
 
 {
   "titulo": "",
-  "empresa": "   ",
-  "descripcion": "x"
+  "empresa": "Colegio",
+  "descripcion": "Construir APIs REST y probarlas"
 }
+
+### 5. Error global: 404 y ApiError
+GET {{host}}/api/vacantes/999
 
 ### 6. Actualizar: 200
 PUT {{host}}/api/vacantes/1
 Content-Type: application/json
 
 {
-  "titulo": "Desarrollador Java",
+  "titulo": "Java actualizado",
   "empresa": "Tech Colombia",
-  "descripcion": "Construir APIs y documentar sus pruebas"
+  "descripcion": "Persistir cambios con JPA"
 }
 
-### 7. Eliminar: al inicio 200; al final 204
-DELETE {{host}}/api/vacantes/2
+### 7. Eliminar: 204 sin cuerpo
+DELETE {{host}}/api/vacantes/1
+
+### 8. Confirmar error después de eliminar: 404
+GET {{host}}/api/vacantes/1
+
+### 9. Verificar la consola H2 en el navegador
+### http://localhost:8080/h2-console
+### JDBC URL: jdbc:h2:mem:vacantesdb
+### usuario: sa / contraseña: vacía
