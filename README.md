@@ -29,14 +29,14 @@ Al terminar podrás:
 - crear un JpaRepository sin escribir el SQL básico;
 - cambiar el Service para usar el repositorio, manteniendo el Controller;
 - conservar DTO, validación y errores mientras cambia el almacenamiento;
-- verificar con Postman que un registro sobrevive a una consulta y a un reinicio;
+- verificar con Thunder Client en Visual Studio Code que un registro sobrevive a una consulta y a un reinicio;
 - leer un error de configuración de Spring y formular una hipótesis antes de pedir ayuda a una IA.
 
 ## Requisitos
 
 - JDK 17 o superior;
 - Maven 3.8 o el Maven integrado en NetBeans/IntelliJ;
-- Postman o curl;
+- Visual Studio Code con Thunder Client o curl;
 - puerto 8080 libre.
 
 No necesitas instalar MySQL. H2 corre dentro de la aplicación y se usa en memoria para que toda la clase sea reproducible en los computadores del aula.
@@ -123,7 +123,7 @@ curl -i http://localhost:8080/api/vacantes
 curl -i -X POST http://localhost:8080/api/vacantes
 ~~~
 
-En Postman añade Content-Type application/json y este cuerpo:
+En Thunder Client crea una solicitud POST, añade el header Content-Type: application/json y usa este cuerpo:
 
 ~~~json
 {
@@ -325,7 +325,7 @@ gestor global. Por eso aquí no debes asumir que conoces @RestControllerAdvice.
 
 ### 7.1 Reproducir el problema antes de corregirlo
 
-Desde Postman consulta GET /api/vacantes/999 y provoca un POST con titulo vacío.
+Desde Thunder Client consulta GET /api/vacantes/999 y provoca un POST con titulo vacío.
 Anota el estado y el cuerpo que recibes. La pregunta no es “¿cómo lo arreglo?”
 sino “¿qué información necesita el cliente para entenderlo?”.
 
@@ -462,7 +462,7 @@ No edites la base desde la consola para arreglar una prueba. La consola es para 
 
 ## Pruebas de aceptación
 
-Importa postman/Vacantes-Clase-5.postman_collection.json o usa requests.http. Ejecuta las pruebas en este orden:
+Abre requests.http en Visual Studio Code y ejecuta cada solicitud desde Thunder Client. También puedes crear las solicitudes manualmente con la tabla siguiente:
 
 | # | Petición | Resultado esperado |
 | --- | --- | --- |
@@ -517,7 +517,7 @@ config/DataInitializer.java
 | POST devuelve 400 siempre | ¿El JSON cumple las reglas del DTO? | dto/VacanteRequest.java |
 | El id creado es null | ¿Se devolvió la entidad después de save? | VacanteService.java |
 | La fila no aparece tras reiniciar | ¿La URL usa mem:? | application.properties |
-| 404 para todas las rutas | ¿La app está en el puerto correcto? | Postman y server.port |
+| 404 para todas las rutas | ¿La app está en el puerto correcto? | Thunder Client y server.port |
 
 Antes de cambiar tres archivos, escribe: síntoma, hipótesis, prueba mínima y resultado.
 
@@ -560,5 +560,5 @@ La actividad termina cuando:
 - Guía completa preservada de clase 4: docs/GUIA-ESTUDIANTE-CLASE-4-COMPLETA.md
 - Guía de clase 4 distribuida originalmente: docs/GUIA-ESTUDIANTE-CLASE-4.md
 - Prompt tutor de clase 5: docs/PROMPT-TUTOR-IA-CLASE-5.md
-- Colección Postman de clase 5: postman/Vacantes-Clase-5.postman_collection.json
+- Solicitudes listas para Thunder Client: requests.http
 - Guía histórica de clase 3: docs/GUIA-ESTUDIANTE-CLASE-3.md
