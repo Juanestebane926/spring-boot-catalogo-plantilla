@@ -1,6 +1,7 @@
 package com.curso.vacantes.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /** Datos que el cliente puede enviar para crear o actualizar una vacante. */
@@ -18,7 +19,17 @@ public class VacanteRequest {
     @Size(min = 10, max = 500, message = "La descripción debe tener entre 10 y 500 caracteres")
     private String descripcion;
 
+    @NotNull(message = "El id de la categoría es obligatorio")
+    private Long categoriaId;
+
     public VacanteRequest() {
+    }
+
+    public VacanteRequest(String titulo, String empresa, String descripcion, Long categoriaId) {
+        this.titulo = titulo;
+        this.empresa = empresa;
+        this.descripcion = descripcion;
+        this.categoriaId = categoriaId;
     }
 
     public String getTitulo() {
@@ -43,5 +54,13 @@ public class VacanteRequest {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public Long getCategoriaId() {
+        return categoriaId;
+    }
+
+    public void setCategoriaId(Long categoriaId) {
+        this.categoriaId = categoriaId;
     }
 }

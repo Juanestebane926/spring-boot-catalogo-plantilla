@@ -15,10 +15,24 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(VacanteNoEncontradaException.class)
-    public ResponseEntity<ApiError> manejarNoEncontrada(
+    public ResponseEntity<ApiError> manejarVacanteNoEncontrada(
             VacanteNoEncontradaException exception,
             HttpServletRequest request) {
         return respuesta(HttpStatus.NOT_FOUND, exception.getMessage(), request, Map.of());
+    }
+
+    @ExceptionHandler(CategoriaNoEncontradaException.class)
+    public ResponseEntity<ApiError> manejarCategoriaNoEncontrada(
+            CategoriaNoEncontradaException exception,
+            HttpServletRequest request) {
+        return respuesta(HttpStatus.NOT_FOUND, exception.getMessage(), request, Map.of());
+    }
+
+    @ExceptionHandler(CategoriaConVacantesException.class)
+    public ResponseEntity<ApiError> manejarCategoriaConVacantes(
+            CategoriaConVacantesException exception,
+            HttpServletRequest request) {
+        return respuesta(HttpStatus.CONFLICT, exception.getMessage(), request, Map.of());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

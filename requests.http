@@ -1,52 +1,69 @@
-### Clase 5 - persistencia, validación y errores
+### Clase 6 - Relaciones, consultas derivadas y reglas de negocio
 @host = http://localhost:8080
 
-### 1. Filas semilla: 200 y dos elementos
+### 1. Listar categorías sembradas: 200 OK
+GET {{host}}/api/categorias
+
+### 2. Buscar categoría existente: 200 OK
+GET {{host}}/api/categorias/1
+
+### 3. Crear nueva categoría: 201 Created
+POST {{host}}/api/categorias
+Content-Type: application/json
+
+{
+  "nombre": "Diseño y UX"
+}
+
+### 4. Listar todas las vacantes: 200 OK (incluye categoriaId y categoriaNombre)
 GET {{host}}/api/vacantes
 
-### 2. Buscar existente: 200
-GET {{host}}/api/vacantes/1
+### 5. Filtrar vacantes por categoriaId: 200 OK
+GET {{host}}/api/vacantes?categoriaId=1
 
-### 3. Crear: 201 y header Location
+### 6. Filtrar vacantes por empresa (búsqueda parcial ignorando mayúsculas): 200 OK
+GET {{host}}/api/vacantes?empresa=Tech
+
+### 7. Crear vacante asociada a categoría 1: 201 Created
 POST {{host}}/api/vacantes
 Content-Type: application/json
 
 {
-  "titulo": "Backend Junior",
-  "empresa": "Colegio",
-  "descripcion": "Construir APIs REST y probarlas"
+  "titulo": "Diseñador Web Junior",
+  "empresa": "Estudio Creativo",
+  "descripcion": "Diseñar interfaces amigables para proyectos escolares",
+  "categoriaId": 1
 }
 
-### 4. Validación: 400 y fields.titulo
+### 8. Error de validación al crear vacante sin categoría: 400 Bad Request
 POST {{host}}/api/vacantes
 Content-Type: application/json
 
 {
-  "titulo": "",
-  "empresa": "Colegio",
-  "descripcion": "Construir APIs REST y probarlas"
-}
-
-### 5. Error global: 404 y ApiError
-GET {{host}}/api/vacantes/999
-
-### 6. Actualizar: 200
-PUT {{host}}/api/vacantes/1
-Content-Type: application/json
-
-{
-  "titulo": "Java actualizado",
+  "titulo": "Backend Java",
   "empresa": "Tech Colombia",
-  "descripcion": "Persistir cambios con JPA"
+  "descripcion": "Desarrollo de microservicios",
+  "categoriaId": null
 }
 
-### 7. Eliminar: 204 sin cuerpo
-DELETE {{host}}/api/vacantes/1
+### 9. Error al asociar vacante a una categoría inexistente: 404 Not Found
+POST {{host}}/api/vacantes
+Content-Type: application/json
 
-### 8. Confirmar error después de eliminar: 404
-GET {{host}}/api/vacantes/1
+{
+  "titulo": "Backend Java",
+  "empresa": "Tech Colombia",
+  "descripcion": "Desarrollo de microservicios",
+  "categoriaId": 999
+}
 
-### 9. Verificar la consola H2 en el navegador
+### 10. Regla de negocio: Intentar eliminar categoría con vacantes asociadas: 409 Conflict
+DELETE {{host}}/api/categorias/1
+
+### 11. Eliminar categoría sin vacantes asociadas: 204 No Content
+DELETE {{host}}/api/categorias/3
+
+### 12. Verificar la consola H2 en el navegador
 ### http://localhost:8080/h2-console
 ### JDBC URL: jdbc:h2:mem:vacantesdb
 ### usuario: sa / contraseña: vacía

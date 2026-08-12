@@ -14,10 +14,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-/** Traduce HTTP a casos de uso; no conoce JPA ni la estructura de la tabla. */
+/** Traduce HTTP a casos de uso; soporta filtros por categoría y empresa. */
 @RestController
 @RequestMapping("/api/vacantes")
 public class VacanteController {
@@ -29,8 +30,10 @@ public class VacanteController {
     }
 
     @GetMapping
-    public ResponseEntity<List<VacanteResponse>> listar() {
-        return ResponseEntity.ok(vacanteService.listar());
+    public ResponseEntity<List<VacanteResponse>> listar(
+            @RequestParam(required = false) Long categoriaId,
+            @RequestParam(required = false) String empresa) {
+        return ResponseEntity.ok(vacanteService.listar(categoriaId, empresa));
     }
 
     @GetMapping("/{id}")
